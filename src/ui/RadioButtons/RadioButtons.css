@@ -1,0 +1,73 @@
+.ui-radio-group {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: var(--ui-bw) solid var(--ui-line);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--ui-ink);
+    }
+    &:has(input:checked) {
+      border-color: var(--ui-ink);
+      background: var(--ui-mark);
+    }
+    &:has(input:disabled) {
+      background: var(--ui-wash);
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .dot {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    border-radius: 50%;
+    background: var(--ui-paper);
+  }
+  input:checked + .dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ui-ink);
+  }
+  input:focus-visible + .dot {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 3px;
+  }
+
+  .text {
+    display: grid;
+  }
+  small {
+    color: var(--ui-ink-2);
+  }
+  .option:has(input:checked) small {
+    color: var(--ui-ink);
+  }
+}

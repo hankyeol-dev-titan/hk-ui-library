@@ -1,0 +1,194 @@
+/* 움직임 도구 모음. 곡선과 시간은 tokens.css 의 --ui-ease-*, --ui-dur-* 를 쓴다. */
+
+.ui-motion-track {
+  position: relative;
+  height: 48px;
+  container-type: inline-size;
+  background: var(--ui-wash);
+
+  i {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 32px;
+    height: 32px;
+    background: var(--ui-ink);
+    animation: ui-motion-run 1.2s forwards;
+  }
+  &[data-easing='ease-in'] i {
+    animation-timing-function: var(--ui-ease-in);
+  }
+  &[data-easing='ease-out'] i {
+    animation-timing-function: var(--ui-ease-out);
+  }
+  &[data-easing='spring'] i {
+    animation-timing-function: var(--ui-ease-spring);
+  }
+  &[data-easing='linear'] i {
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes ui-motion-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100cqw - 48px));
+  }
+}
+
+.ui-bounce {
+  display: inline-block;
+
+  &[data-play] {
+    animation: ui-bounce 0.8s;
+  }
+}
+
+@keyframes ui-bounce {
+  0% {
+    transform: translateY(-48px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  40% {
+    transform: translateY(0);
+    animation-timing-function: var(--ui-ease-out);
+  }
+  60% {
+    transform: translateY(-18px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  80% {
+    transform: translateY(0);
+    animation-timing-function: var(--ui-ease-out);
+  }
+  90% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.ui-stagger {
+  display: grid;
+  gap: 8px;
+
+  .item {
+    animation: ui-stagger-in var(--ui-dur-slow) var(--ui-ease-out) backwards;
+    animation-delay: calc(var(--ui-i) * var(--ui-step));
+  }
+}
+
+@keyframes ui-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.ui-fade {
+  opacity: 0;
+  transition: opacity var(--ui-dur) ease;
+
+  &[data-visible] {
+    opacity: 1;
+  }
+}
+
+.ui-slide-steps {
+  overflow: hidden;
+
+  .pane {
+    animation: ui-slide-in var(--ui-dur-slow) var(--ui-ease-out) backwards;
+
+    &[data-direction='back'] {
+      animation-name: ui-slide-in-back;
+    }
+  }
+}
+
+@keyframes ui-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+@keyframes ui-slide-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+.ui-zoom {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  button[data-tone],
+  .panel[data-tone] {
+    border: var(--ui-bw) solid var(--ui-ink);
+  }
+  [data-tone='mark'] {
+    background: var(--ui-mark);
+  }
+  [data-tone='ink'] {
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+  }
+  [data-tone='wash'] {
+    background: var(--ui-wash);
+  }
+  .grid button {
+    width: 100%;
+    aspect-ratio: 1;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 20px;
+    transform-origin: top left;
+
+    h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .close {
+      justify-self: end;
+      padding: 6px 12px;
+      border: var(--ui-bw) solid currentColor;
+      background: var(--ui-paper);
+      color: var(--ui-ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-motion-track i,
+  .ui-bounce[data-play],
+  .ui-stagger .item,
+  .ui-slide-steps .pane {
+    animation: none;
+  }
+  .ui-fade {
+    transition: none;
+  }
+}

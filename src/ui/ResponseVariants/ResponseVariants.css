@@ -1,0 +1,43 @@
+.ui-variants {
+  display: grid;
+  gap: 12px;
+
+  .body {
+    padding: 14px 16px;
+    background: var(--ui-wash);
+    line-height: 1.7;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 13px var(--ui-mono);
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-mark);
+    }
+    &:disabled {
+      border-color: var(--ui-disabled);
+      color: var(--ui-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .pager button {
+    padding: 4px;
+  }
+}

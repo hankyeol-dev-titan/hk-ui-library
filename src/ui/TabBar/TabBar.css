@@ -1,0 +1,45 @@
+.ui-tab-bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: var(--ui-bw) solid var(--ui-ink);
+  background: var(--ui-paper);
+
+  .tab {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 10px 0 8px;
+    border: 0;
+    background: var(--ui-paper);
+    color: var(--ui-ink-2);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-wash);
+    }
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+    &[aria-selected='true'] {
+      background: var(--ui-mark);
+      color: var(--ui-ink);
+      font-weight: 700;
+    }
+  }
+
+  .badge {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 6px);
+    min-width: 16px;
+    padding: 0 4px;
+    background: var(--ui-bad);
+    color: var(--ui-paper);
+    font: 500 10px/16px var(--ui-mono);
+    text-align: center;
+  }
+}

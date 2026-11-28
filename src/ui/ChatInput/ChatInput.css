@@ -1,0 +1,96 @@
+.ui-chat-input {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 4px 4px 4px 10px;
+      background: var(--ui-wash);
+      font-size: 14px;
+    }
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    button {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-mark);
+      }
+    }
+  }
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 6px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+  }
+  textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 120px;
+    padding: 8px 4px;
+    border: 0;
+    background: none;
+    outline: none;
+    resize: none;
+    field-sizing: content;
+  }
+  .attach {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-wash);
+    }
+  }
+  .send {
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-ink-hover);
+    }
+    &:disabled {
+      background: var(--ui-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .row:focus-within {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 2px;
+  }
+}

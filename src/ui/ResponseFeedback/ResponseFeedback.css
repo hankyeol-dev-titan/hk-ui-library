@@ -1,0 +1,49 @@
+.ui-feedback {
+  display: grid;
+  gap: 10px;
+
+  .thumbs {
+    display: inline-flex;
+    gap: 6px;
+  }
+  button {
+    display: inline-grid;
+    place-items: center;
+    padding: 6px 10px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-mark);
+    }
+    &[aria-pressed='true'] {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+    }
+    &:disabled:not([aria-pressed='true']) {
+      border-color: var(--ui-disabled);
+      color: var(--ui-disabled);
+      cursor: default;
+    }
+  }
+  .reasons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      width: 100%;
+      font-weight: 600;
+    }
+    .skip {
+      border-color: transparent;
+      text-decoration: underline;
+    }
+  }
+  .thanks {
+    margin: 0;
+    color: var(--ui-ink-2);
+  }
+}

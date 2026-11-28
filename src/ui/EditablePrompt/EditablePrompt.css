@@ -1,0 +1,57 @@
+.ui-edit-prompt {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--ui-mark-soft);
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .edit {
+    justify-self: end;
+    padding: 2px 8px;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    button {
+      padding: 7px 14px;
+      border: var(--ui-bw) solid var(--ui-ink);
+      background: var(--ui-paper);
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-mark);
+      }
+      &:disabled {
+        border-color: var(--ui-disabled);
+        color: var(--ui-disabled);
+        cursor: not-allowed;
+      }
+    }
+    .primary {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+
+      &:hover:not(:disabled) {
+        background: var(--ui-ink-hover);
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+.ui-carousel {
+  display: grid;
+  gap: 14px;
+
+  .track {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .slide {
+    flex: 0 0 var(--slide-width, 76%);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-mark);
+    }
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 1.5px solid var(--ui-ink);
+      background: var(--ui-paper);
+      cursor: pointer;
+      transition: width 0.2s;
+
+      &[aria-current='true'] {
+        width: 28px;
+        background: var(--ui-ink);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pager button {
+      transition: none;
+    }
+  }
+}

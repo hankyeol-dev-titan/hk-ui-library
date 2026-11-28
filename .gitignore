@@ -1,0 +1,22 @@
+# 의존성, 빌드 결과
+node_modules
+dist
+*.tsbuildinfo
+.vite
+
+# 환경 변수, 로컬 설정
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# 로그
+*.log
+npm-debug.log*
+
+# OS, 에디터
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

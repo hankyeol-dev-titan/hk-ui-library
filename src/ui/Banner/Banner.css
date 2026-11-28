@@ -1,0 +1,59 @@
+.ui-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 12px;
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-ink);
+
+  p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .action {
+    margin-left: 10px;
+    font-weight: 600;
+
+    a,
+    button {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+    font: 700 13px var(--ui-mono);
+  }
+  .close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: none;
+    color: var(--ui-ink-2);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-wash);
+      color: var(--ui-ink);
+    }
+  }
+
+  &[data-tone='warn'] .icon {
+    background: var(--ui-mark);
+    color: var(--ui-ink);
+  }
+  &[data-tone='bad'] {
+    border-color: var(--ui-bad);
+
+    .icon {
+      background: var(--ui-bad);
+    }
+  }
+}

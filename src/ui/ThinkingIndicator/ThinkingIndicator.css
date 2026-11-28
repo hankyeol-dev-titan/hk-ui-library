@@ -1,0 +1,44 @@
+.ui-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ui-ink-2);
+
+  .dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+  i {
+    width: 8px;
+    height: 8px;
+    background: var(--ui-ink);
+    animation: ui-thinking-bounce 1.2s infinite ease-in-out;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+}
+
+@keyframes ui-thinking-bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-thinking i {
+    animation: none;
+    opacity: 0.6;
+  }
+}

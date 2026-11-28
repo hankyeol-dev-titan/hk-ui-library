@@ -1,0 +1,109 @@
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--ui-ink);
+  background: var(--ui-paper);
+  font-size: 13px;
+  font-weight: 500;
+
+  /* 상태 표시는 색에 더해 앞의 모양으로도 구분한다 */
+  &[data-status]::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+  }
+  &[data-tone='ok'] {
+    border-color: var(--ui-ok);
+    color: var(--ui-ok);
+  }
+  &[data-tone='warn'] {
+    border-color: var(--ui-warn);
+    color: var(--ui-warn);
+
+    &[data-status]::before {
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+  }
+  &[data-tone='bad'] {
+    border-color: var(--ui-bad);
+    color: var(--ui-bad);
+
+    &[data-status]::before {
+      transform: rotate(45deg) scale(0.85);
+    }
+  }
+
+  &[data-removable] {
+    background: var(--ui-wash);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+    }
+  }
+}
+
+.ui-tag-input {
+  display: grid;
+  gap: 8px;
+
+  .label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ui-ink-2);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+
+    &:disabled {
+      background: var(--ui-wash);
+      border-color: var(--ui-line);
+    }
+  }
+}
+
+.ui-tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 3px 10px;
+    border: 1.5px solid var(--ui-ink);
+    background: var(--ui-paper);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-wash);
+    }
+    &[aria-pressed='true'] {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+    }
+  }
+}

@@ -1,0 +1,100 @@
+.ui-progress {
+  display: grid;
+  gap: 10px;
+
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-weight: 600;
+
+    b {
+      font-family: var(--ui-mono);
+    }
+  }
+
+  .bar {
+    height: 14px;
+    background: var(--ui-wash);
+    border: var(--ui-bw) solid var(--ui-ink);
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--ui-ink);
+      transition: width 0.2s linear;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar i {
+      transition: none;
+    }
+  }
+}
+
+.ui-progress-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    position: relative;
+    padding-top: 34px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ui-ink-2);
+    counter-increment: step;
+
+    /* 번호 칸 */
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      transform: translateX(-50%);
+      background: var(--ui-paper);
+      border: var(--ui-bw) solid var(--ui-ink);
+      color: var(--ui-ink);
+      font: 500 12px var(--ui-mono);
+    }
+
+    /* 이전 단계와 이어 주는 선 */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: calc(-50% + 13px);
+      right: calc(50% + 13px);
+      height: 2px;
+      background: var(--ui-line);
+    }
+    &:first-child::after {
+      display: none;
+    }
+
+    &[data-state='done']::before {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+    }
+    &[data-state='done']::after,
+    &[data-state='now']::after {
+      background: var(--ui-ink);
+    }
+    &[data-state='now'] {
+      color: var(--ui-ink);
+      font-weight: 700;
+
+      &::before {
+        background: var(--ui-mark);
+      }
+    }
+  }
+}

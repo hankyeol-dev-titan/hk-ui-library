@@ -1,0 +1,126 @@
+.ui-hamburger {
+  /* 자기 상자를 만들지 않아야 서랍이 소비자가 정한 기준 요소를 따라간다 */
+  display: contents;
+
+  .burger {
+    position: relative;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    cursor: pointer;
+
+    span {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: var(--ui-ink);
+      transition:
+        transform 0.25s,
+        opacity 0.2s;
+
+      &:nth-child(1) {
+        top: 10px;
+      }
+      &:nth-child(2) {
+        top: 16px;
+      }
+      &:nth-child(3) {
+        top: 22px;
+      }
+    }
+
+    &[aria-expanded='true'] {
+      background: var(--ui-mark);
+
+      span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      span:nth-child(2) {
+        opacity: 0;
+      }
+      span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+    }
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: rgb(14 14 14 / 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s,
+      visibility 0s 0.25s;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    width: 210px;
+    padding: var(--ui-hamburger-offset, 66px) 0 0;
+    background: var(--ui-paper);
+    border-right: var(--ui-bw) solid var(--ui-ink);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.25s,
+      visibility 0s 0.25s;
+  }
+
+  &[data-position='absolute'] {
+    .scrim,
+    .drawer {
+      position: absolute;
+    }
+  }
+
+  &[data-open] {
+    .scrim {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s;
+    }
+    .drawer {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.25s;
+    }
+  }
+
+  .item {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    border-bottom: 1px solid var(--ui-line);
+    background: none;
+    color: var(--ui-ink);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-mark);
+    }
+    &[aria-current='page'] {
+      font-weight: 700;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .burger span,
+    .scrim,
+    .drawer {
+      transition: none;
+    }
+  }
+}

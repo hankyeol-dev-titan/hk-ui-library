@@ -1,0 +1,69 @@
+.ui-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  .text {
+    display: grid;
+
+    span {
+      font-size: 13px;
+      color: var(--ui-ink-2);
+    }
+  }
+
+  .switch {
+    position: relative;
+    flex: none;
+    width: 60px;
+    height: 30px;
+    padding: 0;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-wash);
+    cursor: pointer;
+    transition: background 0.18s;
+
+    i {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      background: var(--ui-ink);
+      transition: transform 0.18s;
+    }
+
+    .state {
+      position: absolute;
+      top: 0;
+      right: 5px;
+      font: 500 10px/26px var(--ui-mono);
+      color: var(--ui-ink-2);
+    }
+
+    &[aria-checked='true'] {
+      background: var(--ui-mark);
+
+      i {
+        transform: translateX(30px);
+      }
+      .state {
+        right: auto;
+        left: 5px;
+        color: var(--ui-ink);
+      }
+    }
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch,
+    .switch i {
+      transition: none;
+    }
+  }
+}

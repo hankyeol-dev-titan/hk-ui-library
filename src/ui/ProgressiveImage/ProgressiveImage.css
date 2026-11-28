@@ -1,0 +1,40 @@
+.ui-progressive {
+  position: relative;
+  overflow: hidden;
+  border: var(--ui-bw) solid var(--ui-ink);
+  background: var(--ui-wash);
+
+  .low {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(14px);
+    transform: scale(1.15);
+    transition: opacity 0.5s;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  &[data-loaded] {
+    img {
+      opacity: 1;
+    }
+    .low {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-progressive .low,
+  .ui-progressive img {
+    transition: none;
+  }
+}

@@ -1,0 +1,74 @@
+.ui-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+
+  &[data-position='absolute'] {
+    position: absolute;
+  }
+  &[data-open] {
+    pointer-events: auto;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 14, 14, 0.45);
+  }
+  .panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: min(260px, 80%);
+    padding: 54px 0 0;
+    overflow: auto;
+    background: var(--ui-paper);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s 0.25s;
+  }
+  &[data-side='left'] .panel {
+    left: 0;
+    border-right: var(--ui-bw) solid var(--ui-ink);
+    transform: translateX(-100%);
+  }
+  &[data-side='right'] .panel {
+    right: 0;
+    border-left: var(--ui-bw) solid var(--ui-ink);
+    transform: translateX(100%);
+  }
+  &[data-open] .panel {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.25s ease;
+  }
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .panel a {
+    display: block;
+    padding: 14px 18px;
+    color: var(--ui-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ui-line);
+
+    &:hover {
+      background: var(--ui-mark);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-drawer .panel {
+    transition: none;
+  }
+}

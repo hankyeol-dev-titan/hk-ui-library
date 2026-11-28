@@ -1,0 +1,90 @@
+/* 화면 오른쪽 아래에 쌓이는 토스트 */
+.ui-toasts {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  display: grid;
+  gap: 10px;
+  width: min(300px, calc(100% - 32px));
+  pointer-events: none;
+
+  .toast {
+    position: relative;
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 10px;
+    align-items: start;
+    padding: 12px 12px 14px;
+    background: var(--ui-paper);
+    border: var(--ui-bw) solid var(--ui-ink);
+    pointer-events: auto;
+    animation: ui-toast-in 0.2s ease-out;
+
+    p {
+      margin: 0;
+      font-size: 13px;
+    }
+  }
+
+  /* 종류는 색에 더해 모양으로도 구분한다 */
+  .mark {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+  }
+  .toast[data-kind='ok'] .mark {
+    background: var(--ui-ok);
+  }
+  .toast[data-kind='warn'] .mark {
+    background: var(--ui-warn);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .toast[data-kind='bad'] .mark {
+    background: var(--ui-bad);
+    transform: rotate(45deg) scale(0.8);
+  }
+
+  .close {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .timer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--ui-ink);
+    transform-origin: left;
+    animation: ui-toast-drain linear forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast,
+    .timer {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ui-toast-drain {
+  to {
+    transform: scaleX(0);
+  }
+}

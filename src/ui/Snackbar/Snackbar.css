@@ -1,0 +1,55 @@
+.ui-snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(420px, calc(100% - 24px));
+  padding: 10px 12px 10px 16px;
+  background: var(--ui-ink);
+  color: var(--ui-paper);
+  transform: translateX(-50%);
+  animation: ui-snackbar-in 0.25s ease-out;
+
+  &[data-position='absolute'] {
+    position: absolute;
+    bottom: 12px;
+  }
+
+  .message {
+    min-width: 0;
+  }
+  .action {
+    flex: none;
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    color: var(--ui-mark);
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    &:focus-visible {
+      outline-color: var(--ui-paper);
+    }
+  }
+}
+
+@keyframes ui-snackbar-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-snackbar {
+    animation: none;
+  }
+}

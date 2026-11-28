@@ -1,0 +1,100 @@
+.ui-action-menu {
+  position: relative;
+  display: inline-block;
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: var(--ui-bw) solid transparent;
+    background: none;
+    cursor: pointer;
+
+    i {
+      width: 4px;
+      height: 4px;
+      background: var(--ui-ink);
+    }
+    &:hover,
+    &[aria-expanded='true'] {
+      border-color: var(--ui-ink);
+      background: var(--ui-mark);
+    }
+  }
+
+  /* 케밥: 세로로 쌓은 점 */
+  &[data-variant='kebab'] .trigger {
+    flex-direction: column;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* 미트볼: 가로로 놓은 점. 카드 모서리처럼 좁은 자리용이라 테두리를 항상 보인다 */
+  &[data-variant='meatballs'] .trigger {
+    width: 34px;
+    height: 24px;
+    border-color: var(--ui-ink);
+    background: var(--ui-paper);
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background: var(--ui-mark);
+    }
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    z-index: 5;
+    min-width: 150px;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: var(--ui-paper);
+    border: var(--ui-bw) solid var(--ui-ink);
+  }
+  &[data-align='end'] .menu {
+    right: 0;
+  }
+  &[data-align='start'] .menu {
+    left: 0;
+  }
+
+  .menu button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--ui-mark);
+      outline: none;
+    }
+    &[data-danger] {
+      color: var(--ui-bad);
+
+      &:hover,
+      &:focus-visible {
+        background: var(--ui-bad);
+        color: var(--ui-paper);
+      }
+    }
+  }
+
+  kbd {
+    font: 400 11px var(--ui-mono);
+    color: var(--ui-ink-2);
+  }
+  .menu button:hover kbd,
+  .menu button:focus-visible kbd {
+    color: inherit;
+  }
+}

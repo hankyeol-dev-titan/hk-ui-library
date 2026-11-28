@@ -1,0 +1,41 @@
+.ui-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 6px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-mark);
+    font-size: 28px;
+    font-weight: 700;
+  }
+  h3 {
+    margin: 0;
+    font-size: 19px;
+  }
+  p {
+    max-width: 32ch;
+    margin: 0;
+    color: var(--ui-ink-2);
+    line-height: 1.6;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  &[data-tone='bad'] .mark {
+    background: var(--ui-paper);
+    border-color: var(--ui-bad);
+    color: var(--ui-bad);
+  }
+}

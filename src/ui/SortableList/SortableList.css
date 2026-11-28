@@ -1,0 +1,36 @@
+.ui-sortable {
+  ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    background: var(--ui-paper);
+    border: var(--ui-bw) solid var(--ui-ink);
+
+    &[data-dragging] {
+      background: var(--ui-mark-soft);
+      box-shadow: 3px 3px 0 var(--ui-ink);
+    }
+  }
+  .handle {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: var(--ui-wash);
+    font-weight: 700;
+    letter-spacing: -2px;
+    cursor: grab;
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+.ui-sticky-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+
+.ui-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ui-paper);
+  border-bottom: var(--ui-bw) solid transparent;
+  transition:
+    border-color 0.15s,
+    padding 0.15s;
+
+  &[data-stuck] {
+    border-bottom-color: var(--ui-ink);
+    padding-block: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-sticky-header {
+    transition: none;
+  }
+}

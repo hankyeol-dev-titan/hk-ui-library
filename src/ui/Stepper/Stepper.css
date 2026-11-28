@@ -1,0 +1,46 @@
+.ui-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .label {
+    font-weight: 600;
+  }
+
+  .control {
+    display: inline-flex;
+    border: var(--ui-bw) solid var(--ui-ink);
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: var(--ui-paper);
+    font: 500 20px var(--ui-mono);
+    cursor: pointer;
+
+    &:first-child {
+      border-right: var(--ui-bw) solid var(--ui-ink);
+    }
+    &:last-child {
+      border-left: var(--ui-bw) solid var(--ui-ink);
+    }
+    &:hover:not(:disabled) {
+      background: var(--ui-mark);
+    }
+    &:disabled {
+      background: var(--ui-wash);
+      color: var(--ui-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  output {
+    display: grid;
+    place-items: center;
+    min-width: 72px;
+    font: 500 15px var(--ui-mono);
+  }
+}

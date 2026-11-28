@@ -1,0 +1,33 @@
+.ui-ring {
+  position: relative;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  circle {
+    fill: none;
+    stroke-width: 14;
+  }
+  .track {
+    stroke: var(--ui-wash);
+  }
+  .fill {
+    stroke: var(--ui-ink);
+    transition: stroke-dashoffset 0.5s ease;
+  }
+  .center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ring .fill {
+    transition: none;
+  }
+}

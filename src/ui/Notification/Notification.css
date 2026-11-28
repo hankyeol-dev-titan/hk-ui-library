@@ -1,0 +1,27 @@
+/* 종 아이콘 + 배지 */
+.ui-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--ui-bw) solid var(--ui-ink);
+  background: var(--ui-paper);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ui-mark);
+  }
+
+  .badge {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    min-width: 20px;
+    padding: 0 5px;
+    background: var(--ui-bad);
+    color: var(--ui-paper);
+    font: 500 12px/20px var(--ui-mono);
+    text-align: center;
+  }
+}

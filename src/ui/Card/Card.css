@@ -1,0 +1,122 @@
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-ink);
+
+  &:focus-within {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 3px;
+  }
+
+  .media {
+    position: relative;
+    height: 120px;
+    overflow: hidden;
+    border-bottom: var(--ui-bw) solid var(--ui-ink);
+
+    &[data-tone='mark'] {
+      background: var(--ui-mark);
+    }
+    &[data-tone='ink'] {
+      background: var(--ui-ink);
+    }
+    &[data-tone='wash'] {
+      background: var(--ui-wash);
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      transition: transform 0.3s ease;
+    }
+    &[data-art='circle-square']::before {
+      content: '';
+      left: 24px;
+      top: 28px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--ui-ink);
+    }
+    &[data-art='circle-square']::after {
+      content: '';
+      right: 28px;
+      bottom: -10px;
+      width: 56px;
+      height: 56px;
+      border: 2px solid var(--ui-ink);
+    }
+    &[data-art='square-circle']::before {
+      content: '';
+      left: 28px;
+      top: -20px;
+      width: 80px;
+      height: 80px;
+      background: var(--ui-mark);
+    }
+    &[data-art='square-circle']::after {
+      content: '';
+      right: 32px;
+      top: 40px;
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--ui-paper);
+      border-radius: 50%;
+    }
+  }
+  &:hover .media::before {
+    transform: translateX(14px);
+  }
+  &:hover .media::after {
+    transform: translateX(-14px);
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+
+    & h3 {
+      margin: 4px 0 0;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    & p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ui-ink-2);
+    }
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .link {
+    color: var(--ui-ink);
+    font-weight: 600;
+    text-underline-offset: 4px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media::before,
+    .media::after {
+      transition: none;
+    }
+  }
+}

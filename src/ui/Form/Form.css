@@ -1,0 +1,4 @@
+.ui-form {
+  display: grid;
+  gap: 16px;
+}

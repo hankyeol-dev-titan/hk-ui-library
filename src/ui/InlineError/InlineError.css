@@ -1,0 +1,20 @@
+.ui-inline-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-bad);
+
+  b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    background: var(--ui-bad);
+    color: var(--ui-paper);
+    font: 700 11px var(--ui-mono);
+  }
+}

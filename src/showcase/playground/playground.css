@@ -1,0 +1,289 @@
+/* 속성 조정 탭. 도감 사이트 전용이고, 컴포넌트 라이브러리에는 포함되지 않는다. */
+.pg-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ui-line);
+
+  button {
+    padding: 4px 12px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    font: 500 13px var(--ui-mono);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+    }
+  }
+}
+
+.pg-stage {
+  position: relative;
+  /* position: fixed 인 오버레이도 무대 안에 머물게 한다 */
+  contain: layout;
+  min-height: 260px;
+}
+
+.pg-error {
+  max-width: 420px;
+  padding: 16px;
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-bad);
+
+  p {
+    margin: 6px 0 12px;
+    font: 400 13px var(--ui-mono);
+    color: var(--ui-ink-2);
+  }
+  button {
+    padding: 6px 12px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    cursor: pointer;
+  }
+}
+
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ui-line);
+  border-bottom: 1px solid var(--ui-line);
+
+  button {
+    padding: 5px 12px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-mark);
+    font: 500 13px var(--ui-font);
+    cursor: pointer;
+  }
+  .pg-reset {
+    margin-left: auto;
+    background: var(--ui-paper);
+  }
+}
+
+.pg-note {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--ui-ink-2);
+
+  code {
+    font: 400 12px var(--ui-mono);
+  }
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+
+  > section {
+    min-width: 0;
+    padding: 14px;
+  }
+  > section + section {
+    border-left: 1px solid var(--ui-line);
+  }
+  h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+
+    code {
+      margin-left: 6px;
+      font: 400 12px var(--ui-mono);
+      color: var(--ui-ink-2);
+    }
+  }
+  h3:not(:first-child) {
+    margin-top: 18px;
+  }
+  .showcase-code {
+    max-height: 260px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--ui-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    font: 500 11px var(--ui-mono);
+    color: var(--ui-ink-2);
+  }
+  tbody th {
+    width: 1%;
+    white-space: nowrap;
+    font: 500 13px var(--ui-mono);
+
+    abbr {
+      margin-left: 2px;
+      color: var(--ui-bad);
+      text-decoration: none;
+    }
+  }
+  /* 처음 값에서 바꾼 줄은 이름 칸을 칠해 표시한다 */
+  tr[data-changed] th label {
+    background: var(--ui-mark);
+  }
+  td:nth-child(2) {
+    width: 210px;
+  }
+  td p {
+    margin: 4px 0 0;
+    color: var(--ui-ink-2);
+  }
+
+  input[type='text'],
+  input[type='number'],
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 6px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    font: 400 13px var(--ui-font);
+
+    &:focus-visible {
+      outline: 2px solid var(--ui-ink);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.pg-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pg-unset {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-paper);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--ui-ink);
+  }
+}
+.pg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 13px var(--ui-mono);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--ui-ink);
+  }
+}
+.pg-number {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+
+  input[type='range'] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--ui-ink);
+  }
+  input[type='number'] {
+    width: 64px;
+    flex: none;
+  }
+}
+.pg-fixed {
+  font: 400 12px var(--ui-mono);
+  color: var(--ui-ink-2);
+}
+.pg-type {
+  font: 400 12px var(--ui-mono);
+  word-break: break-word;
+}
+.pg-default {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  background: var(--ui-wash);
+  font: 400 11px var(--ui-mono);
+  color: var(--ui-ink-2);
+}
+
+.pg-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 12px/1.5 var(--ui-mono);
+
+  li {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--ui-line);
+    word-break: break-all;
+  }
+  li:first-child:not(.empty) {
+    font-weight: 700;
+  }
+  .empty {
+    color: var(--ui-ink-2);
+    font-family: var(--ui-font);
+  }
+}
+
+@media (max-width: 820px) {
+  .pg-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    > section + section {
+      border-left: 0;
+      border-top: 1px solid var(--ui-line);
+    }
+  }
+  /* 좁은 화면: 이름과 값을 한 줄에, 타입과 설명은 그 아래 */
+  .pg-table {
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      border-bottom: 1px solid var(--ui-line);
+    }
+    th,
+    td {
+      border-bottom: 0;
+    }
+    tbody th {
+      width: auto;
+      white-space: normal;
+      word-break: break-all;
+    }
+    td:nth-child(2) {
+      width: auto;
+    }
+    td:nth-child(3) {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+  }
+}

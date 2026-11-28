@@ -1,0 +1,86 @@
+.ui-checkbox {
+  display: grid;
+  gap: 4px;
+
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+
+    &:has(input:disabled) {
+      color: var(--ui-ink-2);
+      cursor: not-allowed;
+    }
+  }
+
+  input {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .box {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    transition: background 0.12s;
+  }
+  .row:hover .box {
+    background: var(--ui-mark);
+  }
+
+  input:checked + .box,
+  input:indeterminate + .box {
+    background: var(--ui-ink);
+  }
+  input:checked + .box::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--ui-paper);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  input:indeterminate + .box::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 7px;
+    width: 10px;
+    height: 2px;
+    background: var(--ui-paper);
+  }
+  input:focus-visible + .box {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 3px;
+  }
+  input:disabled + .box {
+    border-color: var(--ui-line);
+    background: var(--ui-wash);
+  }
+  input[aria-invalid='true'] + .box {
+    border-color: var(--ui-bad);
+  }
+
+  .error {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ui-bad);
+
+    &::before {
+      content: '! ';
+      font-weight: 700;
+    }
+  }
+}

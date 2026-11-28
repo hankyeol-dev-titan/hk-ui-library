@@ -1,0 +1,45 @@
+.ui-pinch {
+  display: grid;
+  gap: 10px;
+
+  .stage {
+    overflow: hidden;
+    border: var(--ui-bw) solid var(--ui-ink);
+    touch-action: none;
+    user-select: none;
+    cursor: zoom-in;
+  }
+  .content {
+    transition: transform 0.08s linear;
+    transform-origin: center;
+  }
+  .ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    output {
+      min-width: 52px;
+      text-align: center;
+      font: 500 13px var(--ui-mono);
+    }
+    button {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border: var(--ui-bw) solid var(--ui-ink);
+      background: var(--ui-paper);
+      font-weight: 700;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-mark);
+      }
+      &:disabled {
+        border-color: var(--ui-disabled);
+        color: var(--ui-disabled);
+        cursor: not-allowed;
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+.ui-top-tabs {
+  display: flex;
+  border-bottom: var(--ui-bw) solid var(--ui-ink);
+
+  button {
+    flex: 1;
+    margin-bottom: calc(var(--ui-bw) * -1);
+    padding: 12px 8px;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    background: none;
+    font-weight: 600;
+    color: var(--ui-ink-2);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-wash);
+      color: var(--ui-ink);
+    }
+    &[aria-selected='true'] {
+      border-bottom-color: var(--ui-ink);
+      color: var(--ui-ink);
+    }
+    small {
+      margin-left: 6px;
+      font: 500 11px var(--ui-mono);
+    }
+  }
+}

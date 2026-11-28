@@ -1,0 +1,15 @@
+.ui-optimistic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: var(--ui-bw) solid var(--ui-ink);
+  background: var(--ui-paper);
+  font-size: 16px;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    background: var(--ui-ink);
+    color: var(--ui-paper);
+  }
+}

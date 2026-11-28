@@ -1,0 +1,94 @@
+.ui-accordion {
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-ink);
+
+  .item + .item {
+    border-top: 1px solid var(--ui-line);
+  }
+
+  .heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  .head {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ui-wash);
+    }
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+    &:disabled {
+      color: var(--ui-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* + 와 − 를 선 두 개로 그린다 */
+  .mark {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 6px;
+      height: 2px;
+      background: var(--ui-ink);
+    }
+    &::after {
+      transform: rotate(90deg);
+      transition: transform 0.2s;
+    }
+  }
+  .item[data-open] .mark::after {
+    transform: rotate(0);
+  }
+
+  /* grid 행 높이를 0fr에서 1fr로 바꿔, 높이를 계산하지 않고 부드럽게 연다 */
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.25s ease,
+      visibility 0s 0.25s;
+  }
+  .item[data-open] .panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows 0.25s ease;
+  }
+  .inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .body {
+    padding: 0 18px 18px;
+    color: var(--ui-ink-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel,
+    .mark::after {
+      transition: none;
+    }
+  }
+}

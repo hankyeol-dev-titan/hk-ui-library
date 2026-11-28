@@ -1,0 +1,86 @@
+.ui-coach {
+  position: relative;
+  display: inline-block;
+
+  /* 열려 있는 동안 화면 전체를 덮는 어두운 배경. 대상은 이 위로 올라온다. */
+  &[data-open] {
+    z-index: 85;
+
+    &::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(14, 14, 14, 0.6);
+    }
+  }
+
+  .pop {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    gap: 10px;
+    width: 210px;
+    padding: 14px;
+    background: var(--ui-paper);
+    border: var(--ui-bw) solid var(--ui-ink);
+    color: var(--ui-ink);
+    text-align: left;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--ui-paper);
+      border: solid var(--ui-ink);
+      border-width: var(--ui-bw) 0 0 var(--ui-bw);
+    }
+    .text {
+      font-weight: 600;
+    }
+    button {
+      justify-self: start;
+      padding: 6px 14px;
+      border: var(--ui-bw) solid var(--ui-ink);
+      background: var(--ui-ink);
+      color: var(--ui-paper);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--ui-ink-hover);
+      }
+    }
+  }
+
+  &[data-placement='bottom'] .pop {
+    top: calc(100% + 12px);
+
+    &::before {
+      top: -9px;
+      transform: rotate(45deg);
+    }
+  }
+  &[data-placement='top'] .pop {
+    bottom: calc(100% + 12px);
+
+    &::before {
+      bottom: -9px;
+      transform: rotate(225deg);
+    }
+  }
+  &[data-align='end'] .pop {
+    right: 0;
+
+    &::before {
+      right: 16px;
+    }
+  }
+  &[data-align='start'] .pop {
+    left: 0;
+
+    &::before {
+      left: 16px;
+    }
+  }
+}

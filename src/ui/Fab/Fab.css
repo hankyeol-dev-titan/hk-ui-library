@@ -1,0 +1,47 @@
+.ui-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border: var(--ui-bw) solid var(--ui-ink);
+  background: var(--ui-mark);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ui-ink);
+  transition: padding 0.2s;
+
+  &[data-position='absolute'] {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+  }
+  &:hover {
+    background: var(--ui-mark-soft);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ui-ink);
+  }
+  &[data-collapsed] {
+    padding: 0 15px;
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-fab {
+    transition: none;
+  }
+}

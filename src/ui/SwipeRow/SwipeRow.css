@@ -1,0 +1,37 @@
+.ui-swipe-row {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ui-line);
+
+  .action {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border: 0;
+    background: var(--ui-bad);
+    color: var(--ui-paper);
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-bad-hover);
+    }
+  }
+  .face {
+    position: relative;
+    background: var(--ui-paper);
+    touch-action: pan-y;
+    transition: transform var(--ui-dur) var(--ui-ease-out);
+
+    &[data-dragging] {
+      transition: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-swipe-row .face {
+    transition: none;
+  }
+}

@@ -1,0 +1,51 @@
+.ui-streaming {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+
+  p {
+    min-height: 3em;
+    margin: 0;
+    line-height: 1.7;
+  }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--ui-ink);
+    animation: ui-streaming-blink 1s steps(1) infinite;
+  }
+  .stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: var(--ui-bw) solid var(--ui-ink);
+    background: var(--ui-paper);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ui-mark);
+    }
+    i {
+      width: 10px;
+      height: 10px;
+      background: var(--ui-ink);
+    }
+  }
+}
+
+@keyframes ui-streaming-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-streaming .cursor {
+    animation: none;
+  }
+}

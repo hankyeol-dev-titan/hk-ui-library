@@ -1,0 +1,66 @@
+.ui-input {
+  display: flex;
+  align-items: stretch;
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-ink);
+
+  &:focus-within {
+    outline: 2px solid var(--ui-ink);
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 0;
+    outline: none;
+    background: transparent;
+  }
+
+  .addon {
+    display: grid;
+    place-items: center;
+    padding: 0 12px;
+    background: var(--ui-wash);
+    color: var(--ui-ink-2);
+    font-size: 13px;
+
+    &:first-child {
+      border-right: var(--ui-bw) solid var(--ui-ink);
+    }
+    &:last-child {
+      border-left: var(--ui-bw) solid var(--ui-ink);
+    }
+  }
+
+  .reveal {
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ui-ink);
+    cursor: pointer;
+  }
+  .addon:has(.reveal) {
+    padding: 0;
+
+    .reveal {
+      align-self: stretch;
+      padding: 0 12px;
+
+      &:hover {
+        background: var(--ui-mark);
+      }
+    }
+  }
+
+  &[data-invalid] {
+    border-color: var(--ui-bad);
+  }
+  &[data-disabled] {
+    background: var(--ui-wash);
+    border-color: var(--ui-line);
+    color: var(--ui-ink-2);
+  }
+}

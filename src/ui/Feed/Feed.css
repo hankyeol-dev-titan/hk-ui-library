@@ -1,0 +1,85 @@
+.ui-feed {
+  background: var(--ui-paper);
+  border: var(--ui-bw) solid var(--ui-ink);
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 6px 8px 6px 16px;
+    border-bottom: var(--ui-bw) solid var(--ui-ink);
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--ui-line);
+
+    &[data-fresh] {
+      animation: ui-feed-flash 1.4s ease-out;
+    }
+
+    p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    time {
+      font-size: 12px;
+      color: var(--ui-ink-2);
+      white-space: nowrap;
+    }
+    em {
+      font-style: normal;
+      font-weight: 600;
+    }
+  }
+
+  /* 활동 종류는 색이 아니라 모양으로 구분한다 */
+  .marker {
+    width: 12px;
+    height: 12px;
+    margin-top: 6px;
+
+    &[data-kind='add'] {
+      background: var(--ui-ink);
+    }
+    &[data-kind='edit'] {
+      border: 2px solid var(--ui-ink);
+    }
+    &[data-kind='delete'] {
+      border: 2px solid var(--ui-ink);
+      background: linear-gradient(135deg, transparent 45%, var(--ui-ink) 45% 55%, transparent 55%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li[data-fresh] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ui-feed-flash {
+  from {
+    background: var(--ui-mark);
+  }
+  to {
+    background: transparent;
+  }
+}

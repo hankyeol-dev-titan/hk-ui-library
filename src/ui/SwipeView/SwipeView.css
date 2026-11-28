@@ -1,0 +1,68 @@
+.ui-swipe-view {
+  display: grid;
+  gap: 10px;
+
+  .viewport {
+    overflow: hidden;
+    border: var(--ui-bw) solid var(--ui-ink);
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+  .track {
+    display: flex;
+    transition: transform var(--ui-dur) var(--ui-ease-out);
+
+    &[data-dragging] {
+      transition: none;
+    }
+  }
+  .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: var(--ui-bw) solid var(--ui-ink);
+      background: var(--ui-paper);
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        background: var(--ui-mark);
+      }
+      &:disabled {
+        border-color: var(--ui-disabled);
+        color: var(--ui-disabled);
+        cursor: not-allowed;
+      }
+    }
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+
+    i {
+      width: 8px;
+      height: 8px;
+      background: var(--ui-line);
+
+      &[data-on] {
+        background: var(--ui-ink);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-swipe-view .track {
+    transition: none;
+  }
+}
